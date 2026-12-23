@@ -44,8 +44,9 @@ function show(index, initial = false) {
     (step + 1) +
     '" max="6"></progress>';
   get("back").hidden = !step;
+  get("next").disabled = false;
   get("next").textContent =
-    step === 5 ? "Start over" : step === 4 ? "See estimate →" : "Continue →";
+    step === 5 ? "Start over" : step === 4 ? (endpoint ? "Save & see estimate →" : "See estimate →") : "Continue →";
   get("record").hidden = true;
   sync();
   updateTotal();
@@ -63,6 +64,9 @@ form.noValidate = true;
 form.onsubmit = (e) => {
   e.preventDefault();
   if (step === 5) {
+    if (active?.state === "pending") return;
+    records.clear();
+    active = null;
     form.reset();
     buttons.forEach((b) => (fields(b.dataset.key).value = ""));
     get("sample").textContent = "Fill in a Sea-Doo Spark example →";
@@ -257,6 +261,49 @@ for (const box of form.querySelectorAll('[name="extra"]')) {
   box.parentElement.append(tag);
   box.onchange = updateTotal;
 }
+// Public write-only web app URL. Never put Google credentials in this file.
+const endpoint = "";
+if (endpoint) {
+  get("privacyNote").textContent = "Use fictional details. Completing this demo sends your details to the BHSS spreadsheet.";
+  get("saveNotice").hidden = false;
+}
+const records = new Map();
+let active = null;
+function displaySave(record) {
+  if (record !== active) return;
+  get("saveState").textContent = {
+    pending: "Saving your estimate… Please keep this page open.",
+    saved: "Saved to BHSS. Estimate " + record.id,
+    uncertain: "Save not confirmed. Retry with the same ID or use Copy for Excel.",
+    disabled: "Automatic saving is off. Use Copy for Excel."
+  }[record.state];
+  get("retrySave").hidden = record.state !== "uncertain";
+  if (step === 5) {
+    get("next").disabled = record.state === "pending";
+    get("back").disabled = record.state === "pending";
+  }
+}
+async function saveEstimate(record) {
+  if (record.state !== "new" && record.state !== "uncertain") return displaySave(record);
+  if (!endpoint) {record.state="disabled"; return displaySave(record);}
+  record.state="pending";
+  displaySave(record);
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),20000);
+  try {
+    const response=await fetch(endpoint,{method:"POST",body:record.body,credentials:"omit",
+      referrerPolicy:"no-referrer",signal:controller.signal,keepalive:true});
+    const receipt=await response.json();
+    if (!response.ok || receipt.ok !== true || receipt.id !== record.id) throw Error("No receipt");
+    record.state="saved";
+  } catch {
+    record.state="uncertain";
+  } finally {
+    clearTimeout(timeout);
+    displaySave(record);
+  }
+}
+get("retrySave").onclick=()=>saveEstimate(active);
 function estimate() {
   const data = new FormData(form),
     v = (k) => data.get(k) || "Unknown";
@@ -281,8 +328,14 @@ function estimate() {
     row.append(amount);
     get("items").append(row);
   }
-  get("ref").textContent =
-    "DEMO-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+  const fingerprint = JSON.stringify(Array.from(data.entries()));
+  if (!records.has(fingerprint)) {
+    const id = "DEMO-" + Array.from(crypto.getRandomValues(new Uint8Array(8)), byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
+    records.set(fingerprint, {id, state:"new", body:JSON.stringify({id, fields:Object.fromEntries(data), extras})});
+  }
+  active = records.get(fingerprint);
+  get("ref").textContent = active.id;
+  saveEstimate(active);
   // Estimates!B:Z. The workbook calculates the total and keeps staff notes separate.
   const columns = ["customer","phone","email","lake","town","month","year",
     "make","model","weight","length","depth","low","bottom","waves",

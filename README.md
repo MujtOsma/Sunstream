@@ -1,6 +1,6 @@
 # Sunstream Boat Lifts estimator
 
-Independent proposal demo. Open index.html with style.css, catalog.js and script.js in the same directory. No build or network service is needed. Use fictional details. Nothing is sent to sales.
+Independent proposal demo. Open index.html with style.css, catalog.js and script.js in the same directory. Use fictional details. With an empty endpoint the demo runs locally and supports copying the row for Excel. With a configured Google Apps Script web app the final step automatically sends a POST and checks the estimate ID in the receipt.
 
 ## Try it on a phone
 

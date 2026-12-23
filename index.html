@@ -115,7 +115,7 @@
         <form id="wizard" autocomplete="off">
           <fieldset>
             <legend>Where do you boat?</legend>
-            <p>Demo only. Use fictional details.</p>
+            <p id="privacyNote">Demo only. Use fictional details.</p>
             <div class="grid">
               <label class="wide"
                 >Full name<input
@@ -332,16 +332,19 @@
                 value="Delivery and installation"
               />Delivery and installation</label
             >
+            <p id="saveNotice" hidden>Finishing saves your contact details, site information and estimate to the BHSS spreadsheet.</p>
           </fieldset>
           <fieldset hidden>
             <legend>Your lift estimate</legend>
+            <p id="saveState" role="status" aria-live="polite"></p>
+            <button type="button" hidden id="retrySave">Retry save</button>
             <div id="result"></div>
             <button type="button" id="sales">Preview sales request →</button>
             <article hidden id="record">
               <small>SALES PREVIEW · DEMO ONLY</small>
               <h3 id="ref"></h3>
               <div id="summary"></div>
-              <p>Nothing sent or saved. No installation booked.</p>
+              <p>No installation booked.</p>
               <div class="excel-tools">
                 <button type="button" id="excel">Copy for Excel</button>
                 <p id="copyStatus" role="status"></p>
@@ -360,8 +363,7 @@
       </section>
     </main>
     <div class="note">
-      Independent proposal · Sample pricing only · No information is sent to
-      sales
+      BHSS demo · Sample pricing only · Use fictional details
     </div>
     <dialog id="picker" aria-labelledby="pickerTitle">
       <div class="bar">
@@ -380,6 +382,6 @@
       <div id="matches"></div>
     </dialog>
     <script src="catalog.js"></script>
-    <script src="script.js?v=bhss1"></script>
+    <script src="script.js?v=sync1"></script>
   </body>
 </html>
