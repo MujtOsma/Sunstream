@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sunstream Boat Lifts | Estimate my lift</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <svg class="mark" viewBox="0 0 52 44" aria-hidden="true">
+          <path fill="#ff9d42" d="M6 23a20 20 0 0 1 40 0Q32 13 17 21Z" />
+          <path
+            fill="#057a82"
+            d="M0 24Q9 28 23 22T52 26Q41 23 26 30T0 24M3 33Q12 37 27 31T50 34Q42 32 28 39T3 33"
+          /></svg
+        ><b class="logo">SUNSTREAM<span>BOAT LIFTS</span></b>
+      </div>
+      <nav>
+        <a href="#estimate">Estimate my lift</a>
+        <details>
+          <summary>Products</summary>
+          <p>
+            SunLift SL2 · Personal watercraft<br />Only the Sea-Doo Spark
+            example is priced in this demo.
+          </p>
+        </details>
+      </nav>
+    </header>
+    <main>
+      <aside>
+        <svg
+          viewBox="0 0 420 360"
+          preserveAspectRatio="xMidYMax slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#073344" />
+              <stop offset=".64" stop-color="#56a6a5" />
+              <stop offset="1" stop-color="#ffc782" />
+            </linearGradient>
+            <linearGradient id="lake" x2=".1" y2="1">
+              <stop stop-color="#5bafaf" />
+              <stop offset="1" stop-color="#094457" />
+            </linearGradient>
+            <path
+              id="pine"
+              d="M0 0l-9 27 5-3-11 22 7-2-12 23 17-5v10h6V62l17 5L8 44l7 2L4 24l5 3Z"
+            />
+          </defs>
+          <path fill="url(#sky)" d="M0 0H420V240H0Z" />
+          <circle fill="#ffcf87" cx="267" cy="148" r="56" />
+          <path
+            fill="#468589"
+            d="M0 127L100 82 183 150 210 136 266 169 360 102 420 134V218H0"
+          />
+          <path
+            fill="#235d69"
+            d="M0 99L104 144 164 153 245 193 312 165 420 129V230H0"
+          />
+          <path fill="url(#lake)" d="M0 197H420V360H0Z" />
+          <g fill="#0c4050">
+            <path d="M0 152L160 208H0M420 159L294 202H420" />
+            <use href="#pine" transform="translate(35 75) scale(1.6)" />
+            <use href="#pine" x="79" y="120" />
+            <use href="#pine" x="103" y="131" />
+            <use href="#pine" x="386" y="117" />
+            <use href="#pine" x="354" y="132" />
+          </g>
+          <path
+            stroke="#ffdc97"
+            stroke-width="3"
+            d="M237 207h57m-65 9h45m-21 10h47m-60 9h35m-15 13h31m-53 12h32m-11 18h45"
+          />
+          <path
+            stroke="#89ceca"
+            stroke-width="2"
+            d="M0 226h104m34-11h42m-85 34h88m134-17h103m-94 34h73M89 295h145m42 29h101M15 278h58"
+          />
+          <g fill="#062c3d">
+            <path d="M0 308l146-55h55L82 360H0Z" />
+            <path
+              stroke="#062c3d"
+              stroke-width="9"
+              d="M33 254v77m99-105v57m65-57v55M99 271v89"
+            />
+          </g>
+          <path
+            stroke="#386270"
+            stroke-width="2"
+            d="M122 262h68m-96 10h85m-119 13h104M21 300h127M0 318h126M0 340h104"
+          />
+          <g transform="translate(184 183) scale(.96)">
+            <path
+              fill="#063446"
+              opacity=".55"
+              d="M10 69h185l-33 6H34Zm21 11h93l-17 4H41Z"
+            />
+            <path fill="#072632" d="M7 46l133-8 64-8-24 24-27 13H34L10 59Z" />
+            <path
+              fill="#f7f8ef"
+              d="M8 43l43-5 72 1 15-17 45 2 21 6-54 16-26 11H28Z"
+            />
+            <path fill="#102f3b" d="M34 38l9-10 22-2 31 8 28-4 9 3-11 11H49Z" />
+            <path
+              fill="#ff9740"
+              d="M31 42l72 4 34-9 10-15 37 3 20 5-60 13-20 12-61-3Z"
+            />
+            <path fill="#062838" d="M135 26l-12-15-11-1 3-5 16 1 16 14 11 3Z" />
+            <path stroke="#018e90" stroke-width="3" d="M38 59h86l38-12" />
+          </g>
+        </svg>
+        <div>
+          <small>PERSONAL WATERCRAFT</small>
+          <h1>Estimate your<br />boat lift<span>.</span></h1>
+          <p>See a sample price for the SunLift SL2 with a Sea-Doo Spark.</p>
+        </div>
+      </aside>
+      <section id="estimate">
+        <div id="progress" aria-live="polite"></div>
+        <form id="wizard" autocomplete="off">
+          <fieldset>
+            <legend>Where do you boat?</legend>
+            <p>
+              Demo only. Use fictional details.
+            </p>
+            <div class="grid">
+              <label class="wide"
+                >Full name<input
+                  placeholder="Alex Morgan"
+                  name="customer"
+                  required
+                  autocomplete="off" /></label
+              ><label
+                >Email<input
+                  placeholder="alex@example.com"
+                  name="email"
+                  type="email"
+                  required /></label
+              ><label
+                >Phone<input
+                  placeholder="(705) 555-0123"
+                  name="phone"
+                  type="tel"
+                  required /></label
+              ><label
+                >Lake<input
+                  placeholder="Lake Muskoka"
+                  name="lake"
+                  required /></label
+              ><label
+                >Nearest town<input
+                  placeholder="Bracebridge"
+                  name="town"
+                  required
+              /></label>
+            </div>
+            <button type="button" id="sample" class="link">
+              Fill in a Sea-Doo Spark example →
+            </button>
+          </fieldset>
+          <fieldset hidden>
+            <legend>Tell us about your craft</legend>
+            <p>Only the Sea-Doo Spark has a reference price so far.</p>
+            <div class="grid">
+              <label
+                >Year<input
+                  name="year"
+                  type="number" inputmode="numeric"
+                  min="1900"
+                  max="2030"
+                  required /></label
+              ><label
+                >Make<input name="make" placeholder="Sea-Doo" required /></label
+              ><label class="wide"
+                >Model<input name="model" placeholder="Spark" required /></label
+              ><label
+                >Loaded weight (lb)<input
+                  name="weight"
+                  type="number" inputmode="decimal"
+                  min="1"
+                  step="any"
+                  placeholder="Unknown" /></label
+              ><label
+                >Length (ft)<input
+                  name="length"
+                  type="number" inputmode="decimal"
+                  min="0.1"
+                  step="any"
+                  placeholder="Unknown"
+              /></label>
+            </div>
+          </fieldset>
+          <fieldset hidden>
+            <legend>At the water’s edge</legend>
+            <p>
+              Measure where the lift will sit. Leave uncertain depths blank.
+            </p>
+            <div class="grid">
+              <label
+                >Depth now (ft)<input
+                  type="number" inputmode="decimal"
+                  min="0"
+                  step="any"
+                  name="depth"
+                  placeholder="Unknown" /></label
+              ><label
+                >Seasonal low (ft)<input
+                  type="number" inputmode="decimal"
+                  min="0"
+                  step="any"
+                  name="low"
+                  placeholder="Unknown"
+              /></label>
+              <label class="wide"
+                >Lakebed<select name="bottom">
+                  <option>Not sure</option>
+                  <option>Rock</option>
+                  <option>Sand</option>
+                  <option>Clay</option>
+                  <option>Mud</option>
+                  <option>Mixed</option>
+                </select></label
+              >
+              <label class="wide"
+                >Wave exposure<select name="waves">
+                  <option>Not sure</option>
+                  <option>Sheltered</option>
+                  <option>Moderate wakes</option>
+                  <option>Exposed</option>
+                </select></label
+              >
+            </div>
+          </fieldset>
+          <fieldset hidden>
+            <legend>Plan the installation</legend>
+            <p>A freestanding lift can also sit beside a dock.</p>
+            <div class="grid">
+              <label class="wide"
+                >Location<select name="location">
+                  <option>Beside a dock</option>
+                  <option>In a slip</option>
+                  <option>Away from a dock</option>
+                  <option>Not sure</option>
+                </select></label
+              >
+              <label class="wide"
+                >Lift preference<select name="support">
+                  <option>Help me choose</option>
+                  <option>Freestanding</option>
+                  <option>Floating</option>
+                </select></label
+              >
+              <label
+                >Site access<select name="access">
+                  <option>Not sure</option>
+                  <option>Road</option>
+                  <option>Water only</option>
+                </select></label
+              >
+              <label
+                >Preferred month<select name="month">
+                  <option>Flexible</option>
+                </select></label
+              >
+            </div>
+          </fieldset>
+          <fieldset hidden>
+            <legend>Choose your extras</legend>
+            <p>
+              Optional requests only. The dealer will check fit and pricing
+              separately.
+            </p>
+            <label class="choice"
+              ><input
+                type="checkbox"
+                name="extra"
+                value="Guide-ons"
+              />Guide-ons</label
+            >
+            <label class="choice"
+              ><input type="checkbox" name="extra" value="Bow stop" />Bow
+              stop</label
+            >
+            <label class="choice"
+              ><input
+                type="checkbox"
+                name="extra"
+                value="Canopy"
+              />Canopy</label
+            >
+            <label class="choice"
+              ><input
+                type="checkbox"
+                name="extra"
+                value="Delivery and installation"
+              />Delivery and installation</label
+            >
+          </fieldset>
+          <fieldset hidden>
+            <legend>Your lift estimate</legend>
+            <div id="result"></div>
+            <button type="button" id="sales">Preview sales request →</button>
+            <article hidden id="record">
+              <small>SALES PREVIEW · DEMO ONLY</small>
+              <h3 id="ref"></h3>
+              <div id="summary"></div>
+              <p>Nothing sent or saved. No installation booked.</p>
+              <button type="button" class="link" id="print">
+                Print or save as PDF
+              </button>
+            </article>
+          </fieldset>
+          <footer>
+            <button type="button" class="link" id="back">← Back</button
+            ><button id="next">Continue →</button>
+          </footer>
+        </form>
+      </section>
+    </main>
+    <div class="note">
+      Independent proposal · Sample pricing only · No information is sent to
+      sales
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
