@@ -13,7 +13,6 @@ body {
     sans-serif;
 }
 header,
-header div,
 nav,
 footer,
 #progress {
@@ -22,14 +21,18 @@ footer,
   justify-content: space-between;
   gap: 22px;
 }
+.wordmark {
+  display: block;
+  width: min(46vw, 266px);
+  height: auto;
+}
+header summary { color: white; }
+header nav > a { background: #ffec36; color: #0b223d; }
+header nav > a:hover { background: #fff17d; }
 header {
-  background: white;
+  background: #0b223d;
   padding: 22px max(5%, (100% - 1120px)/2);
   border-bottom: 1px solid #dae4e6;
-}
-.logo {
-  font: bold italic 23px Arial;
-  letter-spacing: -1px;
 }
 .tag,
 small,
@@ -268,9 +271,6 @@ button[hidden] {
   header {
     gap: 6px;
   }
-  .logo {
-    font-size: 18px;
-  }
   a {
     padding: 10px;
   }
@@ -316,24 +316,6 @@ button[hidden] {
   body {
     font-size: 13px;
   }
-}
-header div {
-  gap: 10px;
-}
-.mark {
-  position: static;
-  width: 52px;
-}
-.logo {
-  line-height: 1;
-  font-size: 25px;
-}
-.logo span {
-  display: block;
-  letter-spacing: 5px;
-  font: 700 10px Arial;
-  letter-spacing: 5.1px;
-  margin-top: 5px;
 }
 aside h1 span {
   color: #ffad56;
@@ -393,19 +375,6 @@ progress::-webkit-progress-value {
   }
   aside small {
     letter-spacing: 1px;
-  }
-  .mark {
-    width: 36px;
-  }
-  .logo {
-    font-size: 18px;
-  }
-  .logo span {
-    font-size: 8px;
-    letter-spacing: 3.3px;
-  }
-  header div {
-    gap: 6px;
   }
 }
 @media (max-width: 480px) {

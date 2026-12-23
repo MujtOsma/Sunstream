@@ -10,10 +10,6 @@ const names = [
   "Estimate",
 ];
 let step = 0;
-for (let i = 0; i < 12; i++)
-  form.elements.month.add(
-    new Option(new Date(2026, i, 1).toLocaleString("en", { month: "long" })),
-  );
 get("sample").onclick = () => {
   const example = {
     customer: "Sam Lake",
@@ -27,7 +23,6 @@ get("sample").onclick = () => {
     depth: 4,
     low: 3,
     bottom: "Sand",
-    support: "Freestanding",
     month: "June",
   };
   for (const [key, value] of Object.entries(example))
@@ -291,8 +286,8 @@ function estimate() {
   // Estimates!B:Z. The workbook calculates the total and keeps staff notes separate.
   const columns = ["customer","phone","email","lake","town","month","year",
     "make","model","weight","length","depth","low","bottom","waves",
-    "location","support","access"];
-  const row = [get("ref").textContent,...columns.map(v),name,base,
+    "location",null,"access"];
+  const row = [get("ref").textContent,...columns.map(key => key === null ? "" : v(key)),name,base,
     ...Array.from(prices, ([item,amount]) => extras.includes(item) ? amount : 0)];
   get("excelRow").value = row.map(value => {
     const cell = String(value).replace(/[\x00-\x1f\x7f\u2028\u2029]/g," ").trim();
@@ -306,7 +301,7 @@ function estimate() {
     craft + " · Loaded lb — " + v("weight") + " · Length ft — " + v("length"),
     "Depth ft — " + v("depth") + " · Seasonal low ft — " + v("low"),
     v("bottom") + " · Waves — " + v("waves"),
-    v("location") + " · " + v("support") + " · Access — " + v("access"),
+    v("location") + " · Access — " + v("access"),
     ...lines.map(([label, n]) => label + " · " + money(n)),
     "Demo total · " + money(total) + " CAD before tax",
   ].join("\n");
