@@ -21,10 +21,7 @@
         <a href="#estimate">Estimate my lift</a>
         <details>
           <summary>Products</summary>
-          <p>
-            SunLift SL2 · Personal watercraft<br />Only the Sea-Doo Spark
-            example is priced in this demo.
-          </p>
+          <p>Boat lifts · Personal watercraft lifts · Accessories</p>
         </details>
       </nav>
     </header>
@@ -113,9 +110,12 @@
           </g>
         </svg>
         <div>
-          <small>PERSONAL WATERCRAFT</small>
+          <small>ONTARIO · BOAT LIFTS</small>
           <h1>Estimate your<br />boat lift<span>.</span></h1>
-          <p>See a sample price for the SunLift SL2 with a Sea-Doo Spark.</p>
+          <p>
+            Choose your watercraft and accessories to see a personalized demo
+            estimate.
+          </p>
         </div>
       </aside>
       <section id="estimate">
@@ -123,9 +123,7 @@
         <form id="wizard" autocomplete="off">
           <fieldset>
             <legend>Where do you boat?</legend>
-            <p>
-              Demo only. Use fictional details.
-            </p>
+            <p>Demo only. Use fictional details.</p>
             <div class="grid">
               <label class="wide"
                 >Full name<input
@@ -144,18 +142,34 @@
                   placeholder="(705) 555-0123"
                   name="phone"
                   type="tel"
-                  required /></label
-              ><label
-                >Lake<input
-                  placeholder="Lake Muskoka"
-                  name="lake"
-                  required /></label
-              ><label
-                >Nearest town<input
-                  placeholder="Bracebridge"
-                  name="town"
                   required
               /></label>
+              <div class="pick">
+                <span id="lakeTitle">Lake</span>
+                <input type="hidden" name="lake" /><button
+                  type="button"
+                  data-key="lake"
+                  data-ph="Select lake"
+                  aria-haspopup="dialog"
+                  aria-labelledby="lakeTitle lakeValue"
+                  id="lakeValue"
+                >
+                  Select lake
+                </button>
+              </div>
+              <div class="pick">
+                <span id="townTitle">Nearest city or town</span>
+                <input type="hidden" name="town" /><button
+                  type="button"
+                  data-key="town"
+                  data-ph="Select city"
+                  aria-haspopup="dialog"
+                  aria-labelledby="townTitle townValue"
+                  id="townValue"
+                >
+                  Select city
+                </button>
+              </div>
             </div>
             <button type="button" id="sample" class="link">
               Fill in a Sea-Doo Spark example →
@@ -163,30 +177,58 @@
           </fieldset>
           <fieldset hidden>
             <legend>Tell us about your craft</legend>
-            <p>Only the Sea-Doo Spark has a reference price so far.</p>
+            <p>
+              Select a make to see its models. Choose Other to enter your own.
+            </p>
             <div class="grid">
               <label
                 >Year<input
                   name="year"
-                  type="number" inputmode="numeric"
+                  type="number"
+                  inputmode="numeric"
                   min="1900"
                   max="2030"
-                  required /></label
-              ><label
-                >Make<input name="make" placeholder="Sea-Doo" required /></label
-              ><label class="wide"
-                >Model<input name="model" placeholder="Spark" required /></label
-              ><label
+                  required
+              /></label>
+              <div class="pick">
+                <span id="makeTitle">Make</span>
+                <input type="hidden" name="make" /><button
+                  type="button"
+                  data-key="make"
+                  data-ph="Select make"
+                  aria-haspopup="dialog"
+                  aria-labelledby="makeTitle makeValue"
+                  id="makeValue"
+                >
+                  Select make
+                </button>
+              </div>
+              <div class="pick wide">
+                <span id="modelTitle">Model</span>
+                <input type="hidden" name="model" /><button
+                  type="button"
+                  data-key="model"
+                  data-ph="Select model"
+                  aria-haspopup="dialog"
+                  aria-labelledby="modelTitle modelValue"
+                  id="modelValue"
+                >
+                  Select model
+                </button>
+              </div>
+              <label
                 >Loaded weight (lb)<input
                   name="weight"
-                  type="number" inputmode="decimal"
+                  type="number"
+                  inputmode="decimal"
                   min="1"
                   step="any"
                   placeholder="Unknown" /></label
               ><label
                 >Length (ft)<input
                   name="length"
-                  type="number" inputmode="decimal"
+                  type="number"
+                  inputmode="decimal"
                   min="0.1"
                   step="any"
                   placeholder="Unknown"
@@ -201,14 +243,16 @@
             <div class="grid">
               <label
                 >Depth now (ft)<input
-                  type="number" inputmode="decimal"
+                  type="number"
+                  inputmode="decimal"
                   min="0"
                   step="any"
                   name="depth"
                   placeholder="Unknown" /></label
               ><label
                 >Seasonal low (ft)<input
-                  type="number" inputmode="decimal"
+                  type="number"
+                  inputmode="decimal"
                   min="0"
                   step="any"
                   name="low"
@@ -269,9 +313,9 @@
           </fieldset>
           <fieldset hidden>
             <legend>Choose your extras</legend>
+            <div id="subtotal" aria-live="polite"></div>
             <p>
-              Optional requests only. The dealer will check fit and pricing
-              separately.
+              Select any options to update your demo total in Canadian dollars.
             </p>
             <label class="choice"
               ><input
@@ -324,6 +368,23 @@
       Independent proposal · Sample pricing only · No information is sent to
       sales
     </div>
+    <dialog id="picker" aria-labelledby="pickerTitle">
+      <div class="bar">
+        <h2 id="pickerTitle"></h2>
+        <button class="link" id="cancel">Cancel</button>
+      </div>
+      <input
+        id="search"
+        type="search"
+        aria-label="Search choices"
+        placeholder="Search"
+        autocomplete="off"
+        autofocus
+      />
+      <button class="link" id="custom">Other · Enter your own</button>
+      <div id="matches"></div>
+    </dialog>
+    <script src="catalog.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

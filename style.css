@@ -445,31 +445,282 @@ progress::-webkit-progress-value {
 
 /* Phone layout and touch targets */
 @media screen and (max-width: 930px) {
-  html { -webkit-text-size-adjust: 100%; }
-  button, nav a { min-height: 44px; touch-action: manipulation; }
-  nav a { display: grid; place-items: center; }
-  input, select { font-size: 16px; min-width: 0; min-height: 46px; }
-  .choice input { min-height: 20px; flex-shrink: 0; }
-  .note { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
-  #back { min-width: 60px; }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  button,
+  nav a {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  nav a {
+    display: grid;
+    place-items: center;
+  }
+  input,
+  select {
+    font-size: 16px;
+    min-width: 0;
+    min-height: 46px;
+  }
+  .choice input {
+    min-height: 20px;
+    flex-shrink: 0;
+  }
+  .note {
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+  #back {
+    min-width: 60px;
+  }
 }
 @media screen and (max-width: 480px) {
-  header { padding-block: 9px; }
-  main { margin: 10px auto 15px; border-radius: 18px; }
-  section { padding: 20px 18px; }
-  aside div { padding: 16px 18px; }
-  h1 { margin: 8px 0 0; }
-  #progress { margin-bottom: 16px; }
-  fieldset p { font-size: 15px; margin: 6px 0 16px; }
-  fieldset:first-of-type .grid { display: grid; gap: 11px; }
-  fieldset:first-of-type label { grid-column: 1/-1; margin: 0; }
-  fieldset:first-of-type label:nth-last-child(-n+2) { grid-column: auto; }
-  input, select { padding: 11px 10px; margin-top: 4px; }
-  #sample { margin-top: 7px; padding: 10px 0; }
-  footer { margin-top: 8px; padding-top: 14px; gap: 10px; }
-  #next { flex: 1; padding-inline: 10px; }
-  #sales { width: 100%; }
-  article,.price { padding: 15px; }
-  .price strong { font-size: 32px; }
-  legend { font-size: 25px; }
+  header {
+    padding-block: 9px;
+  }
+  main {
+    margin: 10px auto 15px;
+    border-radius: 18px;
+  }
+  section {
+    padding: 20px 18px;
+  }
+  aside div {
+    padding: 16px 18px;
+  }
+  h1 {
+    margin: 8px 0 0;
+  }
+  #progress {
+    margin-bottom: 16px;
+  }
+  fieldset p {
+    font-size: 15px;
+    margin: 6px 0 16px;
+  }
+  fieldset:first-of-type .grid {
+    display: grid;
+    gap: 11px;
+  }
+  fieldset:first-of-type label {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  fieldset:first-of-type label:nth-last-child(-n + 2) {
+    grid-column: auto;
+  }
+  input,
+  select {
+    padding: 11px 10px;
+    margin-top: 4px;
+  }
+  #sample {
+    margin-top: 7px;
+    padding: 10px 0;
+  }
+  footer {
+    margin-top: 8px;
+    padding-top: 14px;
+    gap: 10px;
+  }
+  #next {
+    flex: 1;
+    padding-inline: 10px;
+  }
+  #sales {
+    width: 100%;
+  }
+  article,
+  .price {
+    padding: 15px;
+  }
+  .price strong {
+    font-size: 32px;
+  }
+  legend {
+    font-size: 25px;
+  }
+}
+
+.pick {
+  font: bold 14px/1.5 Arial;
+  min-width: 0;
+}
+.pick button {
+  display: block;
+  width: 100%;
+  background: #fbfcfd;
+  color: #073344;
+  font: 16px Arial;
+  text-align: left;
+  position: relative;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  padding: 14px 29px 14px 11px;
+  border: 1px solid #bbced2;
+  margin-top: 7px;
+}
+.pick button.empty {
+  color: #516975;
+}
+.pick button::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 39%;
+  width: 7px;
+  height: 7px;
+  border: solid #05736a;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+dialog {
+  width: min(92vw, 460px);
+  border: 0;
+  border-radius: 20px;
+  color: inherit;
+  padding: 16px 20px;
+  box-shadow: 0 12px 50px #0125;
+  max-height: 88dvh;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog::backdrop {
+  background: #062c3db3;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.bar h2 {
+  font-size: 21px;
+  margin: 0;
+}
+#search,
+#custom {
+  flex: none;
+}
+#matches {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  height: 40dvh;
+}
+#matches button {
+  display: block;
+  width: 100%;
+  padding: 14px 6px;
+  text-align: left;
+  border-top: 1px solid #d7e7e6;
+  border-radius: 0;
+  color: #163b4a;
+  background: white;
+  font-weight: 400;
+}
+#matches button:hover,
+#matches button:focus-visible {
+  background: #e6f6f4;
+}
+#custom {
+  text-align: left;
+}
+#subtotal {
+  font-weight: bold;
+  color: #006960;
+  margin-top: 14px;
+}
+.choice b {
+  margin-left: auto;
+  color: #046e69;
+}
+.choice input {
+  margin: 0;
+  flex-shrink: 0;
+}
+#items .bar {
+  padding: 9px 0;
+  border-bottom: 1px solid #d7e7e6;
+}
+@media (max-width: 480px) {
+  .pick button {
+    padding-block: 11px;
+    margin-top: 4px;
+    min-height: 46px;
+  }
+  .pick {
+    margin-bottom: 14px;
+  }
+  fieldset:first-of-type .pick {
+    margin: 0;
+  }
+  #townTitle {
+    font-size: 13px;
+  }
+  fieldset:first-of-type .grid {
+    align-items: end;
+  }
+  dialog {
+    margin: 5dvh auto auto;
+  }
+  #matches {
+    height: 34dvh;
+  }
+  .choice {
+    gap: 9px;
+    font-size: 15px;
+  }
+}
+@media (max-height: 500px) {
+  dialog {
+    margin: 2vh auto;
+    max-height: 95dvh;
+    padding-block: 6px;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  fieldset:not([hidden]),
+  dialog[open],
+  #record:not([hidden]),
+  .price {
+    animation: arrive 0.28s ease-out;
+  }
+  aside svg,
+  dialog::backdrop {
+    animation: appear 0.5s ease-out;
+  }
+  button,
+  .choice {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  button:active {
+    transform: scale(0.985);
+  }
 }
