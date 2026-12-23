@@ -288,6 +288,18 @@ function estimate() {
   }
   get("ref").textContent =
     "DEMO-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+  // Estimates!B:Z. The workbook calculates the total and keeps staff notes separate.
+  const columns = ["customer","phone","email","lake","town","month","year",
+    "make","model","weight","length","depth","low","bottom","waves",
+    "location","support","access"];
+  const row = [get("ref").textContent,...columns.map(v),name,base,
+    ...Array.from(prices, ([item,amount]) => extras.includes(item) ? amount : 0)];
+  get("excelRow").value = row.map(value => {
+    const cell = String(value).replace(/[\x00-\x1f\x7f\u2028\u2029]/g," ").trim();
+    return /^[=+@\-"]/.test(cell) ? "'" + cell : cell;
+  }).join("\t");
+  get("excelRow").hidden = true;
+  get("copyStatus").textContent = "";
   get("summary").textContent = [
     v("customer") + " · " + v("phone") + " · " + v("email"),
     v("lake") + " · " + v("town") + " · " + v("month"),
@@ -304,4 +316,17 @@ get("sales").onclick = () => {
   get("record").scrollIntoView({ block: "nearest" });
 };
 get("print").onclick = () => window.print();
+get("excel").onclick = async () => {
+  const field=get("excelRow");
+  try {
+    await navigator.clipboard.writeText(field.value);
+    field.hidden=true;
+    get("copyStatus").textContent="Copied. Paste into the next empty cell in column B on Estimates.";
+  } catch {
+    field.hidden=false;
+    field.focus();
+    field.select();
+    get("copyStatus").textContent="Copy the selected row, then paste it in column B on Estimates.";
+  }
+};
 show(0, true);

@@ -1,6 +1,9 @@
 * {
   box-sizing: border-box;
 }
+.excel-tools textarea { width:100%; font-size:16px; }
+#copyStatus:empty { margin:0; }
+@media print { .excel-tools { display:none; } }
 body {
   margin: 0;
   background: #eff4f5;
