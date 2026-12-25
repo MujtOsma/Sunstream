@@ -2,6 +2,12 @@
 
 Independent proposal demo. Open index.html with style.css, catalog.js and script.js in the same directory. Use fictional details. With an empty endpoint the demo runs locally and supports copying the row for Excel. With a configured Google Apps Script web app the final step automatically sends a POST and checks the estimate ID in the receipt.
 
+## Local regression checks
+
+Use Node.js 24 LTS with npm and an installed copy of Google Chrome. Run `npm ci` once from the repository root, then `npm run check` for formatting, lint, types, JavaScript syntax and browser tests. Run `npm test` for browser tests alone or `npm test -- --project=phone` for the phone viewport.
+
+Playwright opens the local HTML in an isolated browser profile with HTTP requests blocked. The suite exercises the fictional sample, all 16 price combinations, form validation, search, Excel rows and PDF output. Phone and tablet profiles emulate screen size and touch in Chrome. Test Safari and physical devices separately before release.
+
 ## Try it on a phone
 
 Tap **Fill in a Sea-Doo Spark example** or choose a location and watercraft. Search the lists or choose **Other** to enter a missing value. Changing the make clears the model. Select extras to see the running total and preview the sales record on the last step.

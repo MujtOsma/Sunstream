@@ -1,0 +1,18 @@
+{
+  "name": "sunstream-estimator",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "format:check": "prettier --check package.json tsconfig.json eslint.config.mjs playwright.config.ts tests",
+    "lint": "eslint script.js eslint.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run format:check && npm run lint && npm run typecheck && node --check script.js && node --check catalog.js && npm test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  }
+}
