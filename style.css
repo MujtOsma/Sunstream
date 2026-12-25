@@ -617,6 +617,14 @@ body:has(dialog[open]) {
 #custom {
   text-align: left;
 }
+#adjustments {
+  margin-top: 6px;
+  color: #35596b;
+  font-size: 14px;
+}
+#adjustments:empty {
+  margin: 0;
+}
 #subtotal {
   font-weight: bold;
   color: #006960;

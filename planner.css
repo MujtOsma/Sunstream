@@ -1,0 +1,272 @@
+body.planner {
+  background: #f2f5f9;
+  color: #0c2947;
+  --blue: #1453a2;
+}
+.planner header {
+  padding: 23px max(5%, (100% - 1160px)/2);
+  background: #0b223d;
+  border: none;
+}
+.planner .wordmark {
+  width: min(48vw, 230px);
+}
+.planner .demo-label {
+  color: #e2edff;
+  font-size: 14px;
+}
+.planner main {
+  width: 90%;
+  max-width: 1160px;
+  margin: clamp(28px, 4vw, 64px) auto 20px;
+  background: transparent;
+  grid-template-columns: minmax(0, 1fr) minmax(310px, 35%);
+  grid-template-areas: "form plan";
+  gap: 28px;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  align-items: start;
+}
+.planner section {
+  grid-area: form;
+  padding: clamp(24px, 3.4vw, 52px);
+  background: white;
+  border: 1px solid #d8e1eb;
+  border-radius: 16px;
+}
+.planner #plan {
+  grid-area: plan;
+  min-height: 0;
+  position: sticky;
+  top: 20px;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #0c2947;
+  background: white;
+  border: 1px solid #d8e1eb;
+}
+.planner #plan div {
+  padding: 0;
+}
+.planner #plan .plan-header {
+  background: #0b2948;
+  padding: 30px 32px;
+}
+.planner #plan .plan-header small {
+  color: #ffed68;
+}
+.planner #plan h1 {
+  font-size: clamp(26px, 2.5vw, 38px);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: white;
+  margin: 13px 0 0;
+}
+.planner #plan .plan-cost {
+  padding: 28px 32px 22px;
+  background: #eaf2ff;
+}
+.plan-cost span {
+  color: #335777;
+  font-size: 14px;
+}
+.plan-cost strong {
+  display: block;
+  font-size: clamp(34px, 3.4vw, 48px);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  color: #103f81;
+}
+#planItems {
+  margin: 10px 32px;
+}
+#planItems .bar {
+  padding: 14px 0;
+  border-bottom: 1px solid #dae4ef;
+  font-size: 15px;
+}
+#planItems b {
+  white-space: nowrap;
+}
+#planDetails {
+  margin: 18px 32px 28px;
+}
+#planDetails:empty {
+  display: none;
+}
+#planDetails dt {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #4d647c;
+  text-transform: uppercase;
+  margin-top: 16px;
+}
+#planDetails dd {
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.planner #progress {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 38px;
+}
+.planner #progress button {
+  background: transparent;
+  color: var(--blue);
+  border-radius: 0;
+  padding: 10px 0;
+  font:
+    600 12px Arial,
+    sans-serif;
+  border-top: 4px solid #6d99d0;
+  text-align: left;
+}
+.planner #progress button:disabled {
+  cursor: default;
+  color: #59718a;
+  border-color: #dde7f1;
+}
+.planner #progress button[aria-current] {
+  color: #0c2947;
+  border-color: var(--blue);
+}
+.planner #progress button:enabled:hover {
+  text-decoration: underline;
+}
+.planner legend {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.planner input,
+.planner select,
+.planner .pick button,
+.planner .choice {
+  border-color: #b8c8db;
+  background: #fff;
+  color: #0c2947;
+}
+.planner input::placeholder {
+  color: #62748a;
+}
+.planner .link,
+.planner .choice b {
+  color: var(--blue);
+}
+.planner .choice:has(:checked) {
+  border-color: var(--blue);
+  background: #eaf2ff;
+}
+.planner #next,
+.planner #sales {
+  background: var(--blue);
+}
+.planner #next:hover,
+.planner #sales:hover {
+  background: #0c3977;
+}
+.planner button:focus-visible,
+.planner input:focus,
+.planner select:focus {
+  outline: 3px solid #2e70c8;
+  outline-offset: 3px;
+}
+.planner #subtotal {
+  color: #164f9c;
+}
+.planner .price,
+.planner article {
+  background: #eaf2ff;
+}
+.planner small {
+  color: #11488e;
+}
+@media screen and (max-width: 1020px) {
+  .planner main {
+    width: 94%;
+    gap: 16px;
+  }
+  .planner #progress {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px 10px;
+  }
+  .planner #plan .plan-header,
+  .planner #plan .plan-cost {
+    padding: 22px;
+  }
+  #planItems,
+  #planDetails {
+    margin-inline: 22px;
+  }
+}
+@media screen and (max-width: 820px) {
+  .planner main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 16px;
+  }
+  .planner #plan {
+    position: static;
+    order: -1;
+  }
+  .planner #plan .plan-header {
+    padding: 17px 20px;
+  }
+  .planner #plan h1 {
+    font-size: 25px;
+    margin-top: 6px;
+  }
+  .planner #plan .plan-cost {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 20px;
+  }
+  .plan-cost strong {
+    font-size: 27px;
+  }
+  .planner #planItems,
+  .planner #planDetails {
+    display: none;
+  }
+  .planner #progress {
+    margin-bottom: 24px;
+  }
+  .planner #progress button {
+    font-size: 13px;
+    min-height: 38px;
+  }
+}
+@media screen and (max-width: 480px) {
+  .planner .demo-label {
+    font-size: 11px;
+  }
+  .planner section {
+    padding: 19px 16px;
+  }
+  .planner #plan .plan-header {
+    padding: 14px 16px;
+  }
+  .planner #plan .plan-cost {
+    padding: 10px 16px;
+  }
+  .plan-cost span {
+    font-size: 12px;
+  }
+  .planner #progress button {
+    font-size: 12px;
+  }
+}
+@media print {
+  .planner main {
+    display: block;
+  }
+  .planner section {
+    border: 0;
+    padding: 0;
+  }
+}

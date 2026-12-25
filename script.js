@@ -41,6 +41,7 @@ get("sample").onclick = () => {
   for (const [key, value] of Object.entries(example))
     form.elements.namedItem(key).value = value;
   sync();
+  updateTotal();
   get("sample").textContent = "✓ Sample details filled in";
 };
 function show(index, initial = false) {
@@ -49,7 +50,19 @@ function show(index, initial = false) {
   steps.forEach((s, i) => {
     s.hidden = i !== step;
   });
-  get("progress").innerHTML =
+  if (get("plan")) {
+    const progress = get("progress");
+    progress.replaceChildren();
+    names.forEach((name, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = name;
+      button.disabled = index >= step;
+      if (index === step) button.setAttribute("aria-current", "step");
+      button.onclick = () => show(index);
+      progress.append(button);
+    });
+  } else get("progress").innerHTML =
     "0" +
     (step + 1) +
     " / 06 · " +
@@ -107,6 +120,13 @@ const prices = new Map([
   ["Delivery and installation", 1200],
 ]);
 const money = (n) => "$" + n.toLocaleString("en-CA");
+const adjustment = (amount) => (amount < 0 ? "−" : "+") + money(Math.abs(amount));
+const seasonalAdjustments = new Map([
+  ["April", -200],
+  ["July", 250],
+  ["August", 250],
+  ["September", -200],
+]);
 const fields = (key) => form.elements.namedItem(key);
 const buttons = [...form.querySelectorAll("[data-key]")];
 const dialog = get("picker"),
@@ -168,6 +188,7 @@ function choose(value) {
   fields(current).value = value.trim();
   if (get(current + "Value").hasAttribute("aria-invalid")) clearPickerError();
   sync();
+  updateTotal();
   dialog.close();
 }
 function render() {
@@ -273,43 +294,85 @@ search.onkeydown = (e) => {
 buttons.forEach((b) => (b.onclick = () => openMenu(b.dataset.key)));
 function quote(data = new FormData(form)) {
   const extras = data.getAll("extra");
-  return {
-    extras,
-    total: extras.reduce((sum, name) => sum + prices.get(name), base),
-  };
+  const lines = [["Base lift", base], ...extras.map(name => [name, prices.get(name)])];
+  const adjustments = [];
+  if (extras.includes("Delivery and installation")) {
+    if (data.get("access") === "Water only") adjustments.push(["Water-only access", 650]);
+    const month = data.get("month");
+    if (seasonalAdjustments.has(month)) {
+      adjustments.push([month + " installation", seasonalAdjustments.get(month)]);
+    }
+  }
+  const total = [...lines, ...adjustments].reduce((sum, [, amount]) => sum + amount, 0);
+  return { lines, adjustments, total };
 }
 function updateTotal() {
-  get("subtotal").textContent = "Demo total · " + money(quote().total) + " CAD";
+  const { lines, adjustments, total } = quote();
+  get("subtotal").textContent = "Demo total · " + money(total) + " CAD";
+  get("adjustments").textContent = adjustments.map(([label, amount]) => label + " " + adjustment(amount)).join(" · ");
+  if (!get("plan")) return;
+  get("planTotal").textContent = money(total);
+  const items = get("planItems");
+  items.replaceChildren();
+  for (const [label, price] of lines) {
+    items.append(priceRow(label, money(price)));
+  }
+  for (const [label, amount] of adjustments) {
+    items.append(priceRow(label, adjustment(amount)));
+  }
+  const details = get("planDetails");
+  details.replaceChildren();
+  const location = [fields("lake").value, fields("town").value].filter(Boolean).join(" · ");
+  const craft = [fields("year").value, fields("make").value, fields("model").value].filter(Boolean).join(" ");
+  for (const [label, value] of [["Location", location], ["Watercraft", craft], ["Preferred month", step >= 4 && fields("month").value]]) {
+    if (!value) continue;
+    const title = document.createElement("dt");
+    const detail = document.createElement("dd");
+    title.textContent = label;
+    detail.textContent = value;
+    details.append(title, detail);
+  }
+}
+function priceRow(label, amount) {
+  const row = document.createElement("div");
+  row.className = "bar";
+  row.textContent = label;
+  const price = document.createElement("b");
+  price.textContent = amount;
+  row.append(price);
+  return row;
+}
+if (get("plan")) {
+  form.addEventListener("input", updateTotal);
+  form.addEventListener("change", updateTotal);
 }
 for (const box of form.querySelectorAll('[name="extra"]')) {
   const tag = document.createElement("b");
   tag.textContent = "+" + money(prices.get(box.value));
   box.parentElement.append(tag);
-  box.onchange = updateTotal;
+  if (!get("plan")) box.onchange = updateTotal;
 }
 function estimate() {
   const data = new FormData(form),
     v = (k) => data.get(k) || "Unknown";
-  const { extras, total } = quote(data);
+  const { lines, adjustments, total } = quote(data);
   const craft = [v("year"), v("make"), v("model")].join(" ");
   const name =
     normalize(v("make")) === "seadoo" && normalize(v("model")) === "spark"
       ? "SunLift SL2"
       : "Boat lift";
-  const lines = [[name, base], ...extras.map((x) => [x, prices.get(x)])];
+  const items = [
+    [name, money(base)],
+    ...lines.slice(1).map(([label, amount]) => [label, money(amount)]),
+    ...adjustments.map(([label, amount]) => [label, adjustment(amount)]),
+  ];
   const result = get("result");
   result.innerHTML =
     '<div class="price"><small>Demo estimate · CAD</small><strong></strong><span></span></div><div id="items"></div><p>Illustrative prices before tax. This demo doesn’t confirm lift compatibility.</p>';
   result.querySelector("strong").textContent = money(total);
   result.querySelector("span").textContent = craft;
-  for (const [label, n] of lines) {
-    const row = document.createElement("div");
-    row.className = "bar";
-    row.textContent = label;
-    const amount = document.createElement("b");
-    amount.textContent = money(n);
-    row.append(amount);
-    get("items").append(row);
+  for (const [label, amount] of items) {
+    get("items").append(priceRow(label, amount));
   }
   const fingerprint = JSON.stringify(Array.from(data.entries()));
   if (!records.has(fingerprint)) {
@@ -326,7 +389,7 @@ function estimate() {
     "Depth ft — " + v("depth") + " · Seasonal low ft — " + v("low"),
     v("bottom") + " · Waves — " + v("waves"),
     v("location") + " · Access — " + v("access"),
-    ...lines.map(([label, n]) => label + " · " + money(n)),
+    ...items.map(([label, amount]) => label + " · " + amount),
     "Demo total · " + money(total) + " CAD before tax",
   ].join("\n");
 }

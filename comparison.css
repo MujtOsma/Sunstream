@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #eef3f6;
+  color: #0b223d;
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 52px);
+  max-width: 2200px;
+}
+header,
+section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header span {
+  color: #006b61;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(31px, 3vw, 50px);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  margin: 8px 0 0;
+}
+p {
+  color: #455e74;
+  margin: 16px 0 32px;
+}
+.view {
+  border: 1px solid #bacbd5;
+  background: white;
+  display: flex;
+  border-radius: 10px;
+  padding: 4px;
+}
+button {
+  font: 600 14px Arial;
+  color: #153552;
+  background: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+button[aria-pressed="true"] {
+  color: white;
+  background: #0b223d;
+}
+main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 36px);
+  align-items: start;
+}
+section {
+  min-width: 0;
+  align-content: start;
+}
+h2 {
+  font-size: clamp(18px, 1.6vw, 26px);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+a {
+  font-size: 14px;
+  font-weight: bold;
+  color: #006960;
+  text-underline-offset: 4px;
+  padding: 8px 0;
+}
+.preview {
+  width: 100%;
+  position: relative;
+  border: 1px solid #cad6de;
+  box-shadow: 0 8px 25px #0b223d12;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+}
+iframe {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 0;
+  transform-origin: top left;
+}
+.phone main {
+  max-width: 1250px;
+  margin: auto;
+}
+.phone .preview {
+  max-width: 392px;
+}
+@media (max-width: 930px) {
+  section {
+    gap: 4px;
+  }
+  a {
+    font-size: 13px;
+  }
+}
+@media (max-width: 759px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 540px;
+    margin: auto;
+    gap: 30px;
+  }
+  .phone main {
+    max-width: 392px;
+  }
+  p {
+    font-size: 15px;
+  }
+}

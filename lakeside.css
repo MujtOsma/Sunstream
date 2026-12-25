@@ -1,0 +1,246 @@
+body.lakeside {
+  background: #fdfcf8;
+  color: #102f3f;
+  --ink: #102f3f;
+  --accent: #006c64;
+}
+.lakeside header {
+  background: #0b2437;
+  padding: 24px 5%;
+  border: none;
+}
+.lakeside .wordmark {
+  width: min(48vw, 226px);
+}
+.demo-label {
+  color: white;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.lakeside main {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  background: transparent;
+  grid-template-columns: 44% 56%;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.lakeside aside {
+  isolation: isolate;
+  min-height: max(690px, calc(100svh - 68px));
+  align-self: start;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  background: #164465;
+}
+.lakeside .lake-photo,
+.lakeside aside:after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+  z-index: -1;
+}
+.lakeside aside:after {
+  content: "";
+  background: linear-gradient(
+    180deg,
+    #071c32e8,
+    #082e4f99 30%,
+    transparent 58%,
+    #0920302b
+  );
+}
+.lakeside aside div {
+  padding: clamp(40px, 6vw, 100px) 10% 0;
+}
+.lakeside aside small {
+  color: #ffec71;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+.lakeside h1 {
+  font:
+    400 clamp(46px, 5.3vw, 92px)/1.02 Georgia,
+    serif;
+  letter-spacing: -0.048em;
+  margin: 24px 0 20px;
+}
+.lakeside aside h1 span {
+  color: #ffed76;
+}
+.lakeside aside p {
+  color: white;
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 350px;
+}
+.lakeside section {
+  width: min(100%, 710px);
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 88px) 8%;
+}
+.lakeside #progress {
+  color: var(--accent);
+  margin-bottom: 38px;
+  letter-spacing: 0.11em;
+}
+.lakeside progress {
+  height: 5px;
+  width: 48%;
+}
+.lakeside legend {
+  font:
+    400 clamp(32px, 3vw, 46px)/1.15 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+.lakeside fieldset p {
+  color: #4e6571;
+}
+.lakeside input,
+.lakeside select,
+.lakeside .pick button,
+.lakeside .choice {
+  background: #fff;
+  border: 1px solid #b7c6c8;
+  border-radius: 5px;
+  min-height: 51px;
+}
+.lakeside input[type="checkbox"] {
+  min-height: 20px;
+}
+.lakeside .choice:has(:checked) {
+  background: #edf7f4;
+  border-color: var(--accent);
+}
+.lakeside input::placeholder {
+  color: #627582;
+}
+.lakeside .grid {
+  gap: 22px;
+}
+.lakeside #sample {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lakeside footer {
+  border-color: #c8d7d6;
+}
+.lakeside #next,
+.lakeside #sales {
+  background: var(--ink);
+  border-radius: 5px;
+  min-height: 54px;
+}
+.lakeside #next:hover,
+.lakeside #sales:hover {
+  background: #16516a;
+}
+.lakeside .note {
+  padding: 16px;
+}
+.lakeside .price,
+.lakeside article {
+  background: #e6efec;
+  border-radius: 5px;
+}
+.lakeside .price strong {
+  font:
+    400 48px Georgia,
+    serif;
+}
+.lakeside button:focus-visible {
+  outline: 3px solid #028478;
+  outline-offset: 3px;
+}
+@media screen and (max-width: 900px) {
+  .lakeside header {
+    padding-block: 18px;
+  }
+  .lakeside main {
+    display: block;
+  }
+  .lakeside aside {
+    min-height: 200px;
+    position: relative;
+  }
+  .lakeside .lake-photo {
+    object-position: 50% 65%;
+  }
+  .lakeside aside:after {
+    background: linear-gradient(
+      90deg,
+      #072438ed,
+      #08294390 46%,
+      transparent 92%
+    );
+  }
+  .lakeside aside div {
+    padding: 32px 6%;
+  }
+  .lakeside h1 {
+    margin: 14px 0 0;
+    font-size: 42px;
+  }
+  .lakeside aside p {
+    display: none;
+  }
+  .lakeside section {
+    padding: 34px 6%;
+  }
+}
+@media screen and (max-width: 540px) {
+  .lakeside .demo-label {
+    font-size: 11px;
+  }
+  .lakeside aside {
+    min-height: 158px;
+  }
+  .lakeside .lake-photo {
+    width: 72%;
+    left: 28%;
+    object-position: 50% 68%;
+  }
+  .lakeside aside:after {
+    background: linear-gradient(
+      90deg,
+      #0b2e42 28%,
+      #0b2e42a3 53%,
+      transparent 82%
+    );
+  }
+  .lakeside aside div {
+    padding: 23px 5%;
+  }
+  .lakeside h1 {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+  .lakeside section {
+    padding: 24px 5%;
+  }
+  .lakeside #progress {
+    margin-bottom: 22px;
+    font-size: 11px;
+  }
+  .lakeside .grid {
+    gap: 14px;
+  }
+  .lakeside #sample {
+    margin-top: 10px;
+  }
+}
+@media print {
+  .lakeside main {
+    display: block;
+  }
+  .lakeside section {
+    padding: 0;
+  }
+}

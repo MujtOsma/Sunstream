@@ -14,6 +14,8 @@ Independent proposal for Jacob to demonstrate to Jack. A customer completes a sh
 - Every boat receives an illustrative CAD total before tax. Base $9,400, guide-ons $450, bow stop $350, canopy $2,800, delivery and installation $1,200. All extras total $14,200 including the lift. Spark displays SunLift SL2 and other boats display Boat lift. The result gives no fit determination, binding quote or booking.
 - Keep the Jobber request preview and print/PDF. Preserve the demo reference for identical entries until reset.
 
+With delivery and installation selected, demo pricing adds $650 for water-only access, adds $250 for July or August and subtracts $200 for April or September. The June sample has no adjustment. These fictional rules require dealer approval before commercial use.
+
 ## Integration status
 
 The app runs locally. Browser-only records disappear on reload. The previous spreadsheet is outside this workflow. A prior signed-out check showed readable access. Its owner still needs to verify restrictions.
