@@ -10,7 +10,20 @@ const names = [
   "Estimate",
 ];
 let step = 0;
+const records = new Map();
+function resetForm() {
+  records.clear();
+  form.reset();
+  for (const button of buttons) fields(button.dataset.key).value = "";
+  clearPickerError();
+  for (const id of ["result", "summary", "ref", "saveState", "matches", "matchCount"]) {
+    get(id).replaceChildren();
+  }
+  search.value = "";
+  get("sample").textContent = "Fill in a Sea-Doo Spark example →";
+}
 get("sample").onclick = () => {
+  resetForm();
   const example = {
     customer: "Sam Lake",
     email: "sam@example.com",
@@ -31,6 +44,7 @@ get("sample").onclick = () => {
   get("sample").textContent = "✓ Sample details filled in";
 };
 function show(index, initial = false) {
+  clearPickerError();
   step = index;
   steps.forEach((s, i) => {
     s.hidden = i !== step;
@@ -46,7 +60,7 @@ function show(index, initial = false) {
   get("back").hidden = !step;
   get("next").disabled = false;
   get("next").textContent =
-    step === 5 ? "Start over" : step === 4 ? (endpoint ? "Save & see estimate →" : "See estimate →") : "Continue →";
+    step === 5 ? "Start over" : step === 4 ? "See estimate →" : "Continue →";
   get("record").hidden = true;
   sync();
   updateTotal();
@@ -64,17 +78,18 @@ form.noValidate = true;
 form.onsubmit = (e) => {
   e.preventDefault();
   if (step === 5) {
-    if (active?.state === "pending") return;
-    records.clear();
-    active = null;
-    form.reset();
-    buttons.forEach((b) => (fields(b.dataset.key).value = ""));
-    get("sample").textContent = "Fill in a Sea-Doo Spark example →";
+    resetForm();
     show(0);
     return;
   }
   for (const input of steps[step].querySelectorAll("input")) {
     if (input.type === "hidden" && !input.value) {
+      clearPickerError();
+      const button = get(input.name + "Value");
+      button.setAttribute("aria-invalid", "true");
+      button.setAttribute("aria-describedby", "pickerError");
+      get("pickerError").textContent = "Select a value for " + get(input.name + "Title").textContent + ".";
+      button.focus();
       openMenu(input.name);
       return;
     }
@@ -139,11 +154,19 @@ function sync() {
     b.classList.toggle("empty", !fields(key).value);
   }
 }
+function clearPickerError() {
+  get("pickerError").textContent = "";
+  for (const button of buttons) {
+    button.removeAttribute("aria-invalid");
+    button.removeAttribute("aria-describedby");
+  }
+}
 function choose(value) {
   if (!value.trim()) return;
   if (current === "make" && fields(current).value !== value)
     fields("model").value = "";
   fields(current).value = value.trim();
+  if (get(current + "Value").hasAttribute("aria-invalid")) clearPickerError();
   sync();
   dialog.close();
 }
@@ -158,6 +181,7 @@ function render() {
             a.text.length - b.text.length,
         )
     : items;
+  get("matchCount").textContent = results.length + (results.length === 1 ? " match" : " matches");
   list.replaceChildren();
   list.scrollTop = 0;
   if (!results.length)
@@ -220,6 +244,7 @@ function openMenu(key) {
 }
 function enterCustom() {
   customMode = true;
+  get("matchCount").textContent = "";
   search.placeholder =
     "Enter " + get(current + "Title").textContent.toLowerCase();
   search.setAttribute("aria-label", search.placeholder);
@@ -233,6 +258,7 @@ get("custom").onclick = () => {
     else search.focus();
   } else enterCustom();
 };
+dialog.onclose = () => get(current + "Value").focus();
 get("cancel").onclick = () => dialog.close();
 search.oninput = () => {
   if (!customMode) render();
@@ -245,8 +271,8 @@ search.onkeydown = (e) => {
   }
 };
 buttons.forEach((b) => (b.onclick = () => openMenu(b.dataset.key)));
-function quote() {
-  const extras = new FormData(form).getAll("extra");
+function quote(data = new FormData(form)) {
+  const extras = data.getAll("extra");
   return {
     extras,
     total: extras.reduce((sum, name) => sum + prices.get(name), base),
@@ -261,53 +287,10 @@ for (const box of form.querySelectorAll('[name="extra"]')) {
   box.parentElement.append(tag);
   box.onchange = updateTotal;
 }
-// Public write-only web app URL. Never put Google credentials in this file.
-const endpoint = "";
-if (endpoint) {
-  get("privacyNote").textContent = "Use fictional details. Completing this demo sends your details to the BHSS spreadsheet.";
-  get("saveNotice").hidden = false;
-}
-const records = new Map();
-let active = null;
-function displaySave(record) {
-  if (record !== active) return;
-  get("saveState").textContent = {
-    pending: "Saving your estimate… Please keep this page open.",
-    saved: "Saved to BHSS. Estimate " + record.id,
-    uncertain: "Save not confirmed. Retry with the same ID or use Copy for Excel.",
-    disabled: "Automatic saving is off. Use Copy for Excel."
-  }[record.state];
-  get("retrySave").hidden = record.state !== "uncertain";
-  if (step === 5) {
-    get("next").disabled = record.state === "pending";
-    get("back").disabled = record.state === "pending";
-  }
-}
-async function saveEstimate(record) {
-  if (record.state !== "new" && record.state !== "uncertain") return displaySave(record);
-  if (!endpoint) {record.state="disabled"; return displaySave(record);}
-  record.state="pending";
-  displaySave(record);
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),20000);
-  try {
-    const response=await fetch(endpoint,{method:"POST",body:record.body,credentials:"omit",
-      referrerPolicy:"no-referrer",signal:controller.signal,keepalive:true});
-    const receipt=await response.json();
-    if (!response.ok || receipt.ok !== true || receipt.id !== record.id) throw Error("No receipt");
-    record.state="saved";
-  } catch {
-    record.state="uncertain";
-  } finally {
-    clearTimeout(timeout);
-    displaySave(record);
-  }
-}
-get("retrySave").onclick=()=>saveEstimate(active);
 function estimate() {
   const data = new FormData(form),
     v = (k) => data.get(k) || "Unknown";
-  const { extras, total } = quote();
+  const { extras, total } = quote(data);
   const craft = [v("year"), v("make"), v("model")].join(" ");
   const name =
     normalize(v("make")) === "seadoo" && normalize(v("model")) === "spark"
@@ -330,24 +313,12 @@ function estimate() {
   }
   const fingerprint = JSON.stringify(Array.from(data.entries()));
   if (!records.has(fingerprint)) {
-    const id = "DEMO-" + Array.from(crypto.getRandomValues(new Uint8Array(8)), byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
-    records.set(fingerprint, {id, state:"new", body:JSON.stringify({id, fields:Object.fromEntries(data), extras})});
+    const bytes = crypto.getRandomValues(new Uint8Array(8));
+    const id = "DEMO-" + Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
+    records.set(fingerprint, id);
   }
-  active = records.get(fingerprint);
-  get("ref").textContent = active.id;
-  saveEstimate(active);
-  // Estimates!B:Z. The workbook calculates the total and keeps staff notes separate.
-  const columns = ["customer","phone","email","lake","town","month","year",
-    "make","model","weight","length","depth","low","bottom","waves",
-    "location",null,"access"];
-  const row = [get("ref").textContent,...columns.map(key => key === null ? "" : v(key)),name,base,
-    ...Array.from(prices, ([item,amount]) => extras.includes(item) ? amount : 0)];
-  get("excelRow").value = row.map(value => {
-    const cell = String(value).replace(/[\x00-\x1f\x7f\u2028\u2029]/g," ").trim();
-    return /^[=+@\-"]/.test(cell) ? "'" + cell : cell;
-  }).join("\t");
-  get("excelRow").hidden = true;
-  get("copyStatus").textContent = "";
+  get("ref").textContent = records.get(fingerprint);
+  get("saveState").textContent = "Jobber preview only. No request sent.";
   get("summary").textContent = [
     v("customer") + " · " + v("phone") + " · " + v("email"),
     v("lake") + " · " + v("town") + " · " + v("month"),
@@ -361,20 +332,8 @@ function estimate() {
 }
 get("sales").onclick = () => {
   get("record").hidden = false;
+  get("ref").focus({ preventScroll: true });
   get("record").scrollIntoView({ block: "nearest" });
 };
 get("print").onclick = () => window.print();
-get("excel").onclick = async () => {
-  const field=get("excelRow");
-  try {
-    await navigator.clipboard.writeText(field.value);
-    field.hidden=true;
-    get("copyStatus").textContent="Copied. Paste into the next empty cell in column B on Estimates.";
-  } catch {
-    field.hidden=false;
-    field.focus();
-    field.select();
-    get("copyStatus").textContent="Copy the selected row, then paste it in column B on Estimates.";
-  }
-};
 show(0, true);

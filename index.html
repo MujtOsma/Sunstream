@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Sunstream Boat Lifts | Estimate my lift</title>
-    <link rel="stylesheet" href="style.css?v=bhss1" />
+    <link rel="stylesheet" href="style.css?v=request1" />
   </head>
   <body>
     <header>
@@ -332,29 +332,23 @@
                 value="Delivery and installation"
               />Delivery and installation</label
             >
-            <p id="saveNotice" hidden>Finishing saves your contact details, site information and estimate to the BHSS spreadsheet.</p>
           </fieldset>
           <fieldset hidden>
             <legend>Your lift estimate</legend>
             <p id="saveState" role="status" aria-live="polite"></p>
-            <button type="button" hidden id="retrySave">Retry save</button>
             <div id="result"></div>
-            <button type="button" id="sales">Preview sales request →</button>
+            <button type="button" id="sales">Preview Jobber request →</button>
             <article hidden id="record">
-              <small>SALES PREVIEW · DEMO ONLY</small>
-              <h3 id="ref"></h3>
+              <small>JOBBER REQUEST · DEMO ONLY</small>
+              <h3 id="ref" tabindex="-1"></h3>
               <div id="summary"></div>
               <p>No installation booked.</p>
-              <div class="excel-tools">
-                <button type="button" id="excel">Copy for Excel</button>
-                <p id="copyStatus" role="status"></p>
-                <textarea hidden readonly id="excelRow" aria-label="Estimate row for Excel"></textarea>
-              </div>
-              <button type="button" class="link" id="print">
+                <button type="button" class="link" id="print">
                 Print or save as PDF
               </button>
             </article>
           </fieldset>
+          <p id="pickerError" role="alert"></p>
           <footer>
             <button type="button" class="link" id="back">← Back</button
             ><button id="next">Continue →</button>
@@ -379,9 +373,10 @@
         autofocus
       />
       <button class="link" id="custom">Other · Enter your own</button>
+      <span id="matchCount" class="visually-hidden" role="status"></span>
       <div id="matches"></div>
     </dialog>
     <script src="catalog.js"></script>
-    <script src="script.js?v=sync1"></script>
+    <script src="script.js?v=request1"></script>
   </body>
 </html>

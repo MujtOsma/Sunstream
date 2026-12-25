@@ -1,9 +1,23 @@
 * {
   box-sizing: border-box;
 }
-.excel-tools textarea { width:100%; font-size:16px; }
-#copyStatus:empty { margin:0; }
-@media print { .excel-tools { display:none; } }
+#pickerError {
+  color: #9d3024;
+  margin: 14px 0 0;
+}
+#pickerError:empty {
+  margin: 0;
+}
+.pick button[aria-invalid="true"] {
+  border-color: #9d3024;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 body {
   margin: 0;
   background: #eff4f5;

@@ -21,12 +21,12 @@ test("sample shows the base price and keeps the reference when revisited", async
   await expect(page.locator("#subtotal")).toContainText("$9,400");
   await page.locator("#next").click();
   await expect(page.locator("#result")).toContainText("$9,400");
-  await page.getByRole("button", { name: /Preview sales/ }).click();
+  await page.getByRole("button", { name: /Preview Jobber/ }).click();
   const reference = await page.locator("#ref").innerText();
   expect(reference).toMatch(/^DEMO-[A-F0-9]{16}$/);
   await page.locator("#back").click();
   await page.locator("#next").click();
-  await page.getByRole("button", { name: /Preview sales/ }).click();
+  await page.getByRole("button", { name: /Preview Jobber/ }).click();
   await expect(page.locator("#ref")).toHaveText(reference);
 });
 
@@ -50,7 +50,7 @@ const totals = [
   "14,200",
 ];
 
-test("all accessory combinations agree across subtotal, estimate and export", async ({
+test("all accessory combinations agree across subtotal, estimate and request", async ({
   page,
 }) => {
   await page.locator("#sample").click();
@@ -65,42 +65,29 @@ test("all accessory combinations agree across subtotal, estimate and export", as
       await expect(page.locator("#subtotal")).toContainText("$" + total);
       await page.locator("#next").click();
       await expect(page.locator("#result strong")).toHaveText("$" + total);
-      const cells = (await page.locator("#excelRow").inputValue()).split("\t");
-      expect(cells).toHaveLength(25);
-      expect(
-        cells
-          .slice(20)
-          .map(Number)
-          .reduce((a, b) => a + b),
-      ).toBe(Number(total.replace(",", "")));
+      await page.locator("#sales").click();
+      await expect(page.locator("#summary")).toContainText(
+        "$" + total + " CAD before tax",
+      );
       if (mask === 15) {
-        expect(cells).toEqual([
-          expect.stringMatching(/^DEMO-[A-F0-9]{16}$/),
+        for (const detail of [
           "Sam Lake",
           "705-555-0142",
           "sam@example.com",
           "Lake Muskoka",
           "Bracebridge",
           "June",
-          "2024",
-          "Sea-Doo",
-          "Spark",
-          "Unknown",
-          "Unknown",
-          "4",
-          "3",
+          "2024 Sea-Doo Spark",
           "Sand",
-          "Not sure",
           "Beside a dock",
-          "",
-          "Not sure",
-          "SunLift SL2",
-          "9400",
-          "450",
-          "350",
-          "2800",
-          "1200",
-        ]);
+          "SunLift SL2 · $9,400",
+          "Guide-ons · $450",
+          "Bow stop · $350",
+          "Canopy · $2,800",
+          "Delivery and installation · $1,200",
+        ]) {
+          await expect(page.locator("#summary")).toContainText(detail);
+        }
       }
       await page.locator("#back").click();
     });
@@ -156,13 +143,13 @@ test("search, changed make and custom model preserve the generic estimate", asyn
   await expect(page.locator("#result")).toContainText("2024 Yamaha Custom 22");
   await expect(page.locator("#result")).toContainText("Boat lift");
   await expect(page.locator("#result strong")).toHaveText("$9,400");
-  const cells = (await page.locator("#excelRow").inputValue()).split("\t");
-  expect(cells.slice(10, 14)).toEqual([
-    "Unknown",
-    "Unknown",
-    "Unknown",
-    "Unknown",
-  ]);
+  await page.locator("#sales").click();
+  await expect(page.locator("#summary")).toContainText(
+    "Loaded lb — Unknown · Length ft — Unknown",
+  );
+  await expect(page.locator("#summary")).toContainText(
+    "Depth ft — Unknown · Seasonal low ft — Unknown",
+  );
 });
 
 test("print preview includes the estimate and excludes controls", async ({
@@ -174,17 +161,17 @@ test("print preview includes the estimate and excludes controls", async ({
   await page.locator("#sales").click();
   await page.emulateMedia({ media: "print" });
   await expect(page.locator("#summary")).toBeVisible();
-  await expect(page.locator("#excel")).toBeHidden();
+  await expect(page.locator("#print")).toBeHidden();
   await expect(page.locator("#next")).toBeHidden();
   const pdf = await page.pdf();
   expect(pdf.subarray(0, 4).toString()).toBe("%PDF");
 });
 
-test("wizard fits the viewport and safely exports a formula-like name", async ({
+test("wizard fits the viewport and clears private data on reset", async ({
   page,
 }) => {
   await page.locator("#sample").click();
-  await page.locator('[name="customer"]').fill("=1+1");
+  await page.locator('[name="customer"]').fill("<b>Sample</b>");
   for (let step = 0; step < 6; step++) {
     await expect(page.locator("fieldset:visible")).toHaveCount(1);
     const fits = await page.evaluate(
@@ -193,11 +180,52 @@ test("wizard fits the viewport and safely exports a formula-like name", async ({
     expect(fits, "horizontal overflow at step " + (step + 1)).toBe(true);
     if (step < 5) await page.locator("#next").click();
   }
-  await expect(page.locator("#saveState")).toContainText("off");
   await page.locator("#sales").click();
-  expect((await page.locator("#excelRow").inputValue()).split("\t")[1]).toBe(
-    "'=1+1",
-  );
+  await expect(page.locator("#summary")).toContainText("<b>Sample</b>");
+  await expect(page.locator("#excelRow")).toHaveCount(0);
+  await expect(page.locator("#saveState")).toContainText("No request sent");
   await page.locator("#next").click();
   await expect(page.locator('[name="customer"]')).toHaveValue("");
+  await expect(page.locator("#summary")).toBeEmpty();
+  await expect(page.locator("#ref")).toBeEmpty();
+  await expect(page.locator("#result")).toBeEmpty();
+});
+
+test("sample replaces earlier selections and optional measurements", async ({
+  page,
+}) => {
+  await page.locator("#sample").click();
+  await advance(page, 1);
+  await page.locator('[name="weight"]').fill("500");
+  await advance(page, 3);
+  await page.getByRole("checkbox").first().check();
+  for (let i = 0; i < 4; i++) await page.locator("#back").click();
+  await page.locator("#sample").click();
+  await advance(page, 1);
+  await expect(page.locator('[name="weight"]')).toHaveValue("");
+  await advance(page, 3);
+  await expect(page.locator("#subtotal")).toContainText("$9,400");
+});
+
+test("cancelled required picker restores focus and identifies the missing field", async ({
+  page,
+}) => {
+  await page.locator("#sample").click();
+  await advance(page, 1);
+  await page.locator("#makeValue").click();
+  await page.getByRole("button", { name: "Yamaha", exact: true }).click();
+  await page.locator("#next").click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#modelValue")).toBeFocused();
+  await expect(page.locator("#modelValue")).toHaveAttribute(
+    "aria-invalid",
+    "true",
+  );
+  await expect(page.getByRole("alert")).toContainText("Model");
+  await page.locator("#modelValue").click();
+  await page.locator("#matches button").first().click();
+  await expect(page.locator("#modelValue")).not.toHaveAttribute(
+    "aria-invalid",
+    "true",
+  );
 });
